@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="logo">📦</div>
+    <h2>Stock Manager</h2>
+    <p>ระบบจัดการสินค้า</p>
+
+    <button class="menu active" onclick="changePage('dashboard', this)">🏠 หน้าหลัก</button>
+    <button class="menu" onclick="changePage('products', this)">📋 รายการสินค้า</button>
+    <button class="menu" onclick="changePage('profit', this)">💰 รายงานกำไร</button>
+    <button class="menu" onclick="changePage('unpaid', this)">⚠️ สินค้าค้างจ่าย</button>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="pageTitle">หน้าหลัก</h1>
+        <p id="pageSubtitle">ภาพรวมธุรกิจของคุณ</p>
+      </div>
+      <div class="user">👤 Admin</div>
+    </header>
+
+    <section class="stats">
+      <div class="stat-card purple">
+        <span>จำนวนสินค้า</span>
+        <strong id="totalItems">0</strong>
+        <p>รายการ</p>
+      </div>
+
+      <div class="stat-card blue">
+        <span>ยอดขายรวม</span>
+        <strong id="totalSales">0.00</strong>
+        <p>บาท</p>
+      </div>
+
+      <div class="stat-card green">
+        <span>กำไรรวม</span>
+        <strong id="totalProfit">0.00</strong>
+        <p>บาท</p>
+      </div>
+
+      <div class="stat-card orange">
+        <span>สินค้าค้างจ่าย</span>
+        <strong id="unpaidItems">0</strong>
+        <p>รายการ</p>
+      </div>
+    </section>
+
+    <section id="dashboardPage">
+      <section class="form-card">
+        <h3>➕ เพิ่มสินค้าใหม่</h3>
+
+        <div class="form-grid">
+          <input type="text" id="productName" placeholder="ชื่อสินค้า">
+          <input type="number" id="quantity" placeholder="จำนวนชิ้น">
+          <input type="number" id="buyTotal" placeholder="ราคาซื้อรวม">
+          <input type="text" id="costPerPiece" placeholder="ต้นทุน/ชิ้น" readonly>
+          <input type="number" id="sellPrice" placeholder="ราคาขาย/ชิ้น">
+          <button onclick="addProduct()">+ บันทึกสินค้า</button>
+        </div>
+      </section>
+
+      <h2 class="section-title">รายการล่าสุด</h2>
+      <section id="latestList" class="product-list"></section>
+    </section>
+
+    <section id="productsPage" class="page hidden">
+      <section class="toolbar">
+        <input type="text" id="searchInput" placeholder="🔍 ค้นหาสินค้า..." oninput="renderProductsPage()">
+        <button class="clear-btn" onclick="clearAll()">ล้างทั้งหมด</button>
+      </section>
+
+      <section id="productList" class="product-list"></section>
+    </section>
+
+    <section id="profitPage" class="page hidden">
+      <section class="report-box">
+        <h2>💰 รายงานกำไร</h2>
+        <p>หน้านี้แสดงรายการที่มีกำไร และสรุปผลรวมทั้งหมด</p>
+      </section>
+
+      <section id="profitList" class="product-list"></section>
+    </section>
+
+    <section id="unpaidPage" class="page hidden">
+      <section class="report-box warning">
+        <h2>⚠️ สินค้าค้างจ่าย</h2>
+        <p>หน้านี้แสดงเฉพาะสินค้าที่ยังไม่ได้ติ๊กว่า “จ่ายแล้ว”</p>
+      </section>
+
+      <section id="unpaidList" class="product-list"></section>
+    </section>
+
+  </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
